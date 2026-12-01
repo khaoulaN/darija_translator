@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Darija Translator</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+<!-- Login view -->
+<main id="loginView" hidden>
+    <h1>Darija Translator</h1>
+    <p class="hint">Sign in to use the translator.</p>
+
+    <label for="username">Username</label>
+    <input id="username" type="text" autocomplete="username" />
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" />
+
+    <div id="loginError" class="status error" hidden></div>
+    <button id="loginBtn">Sign in</button>
+</main>
+
+<!-- App view -->
+<main id="appView" hidden>
+    <div class="topbar">
+        <h1>Darija Translator</h1>
+        <div class="user">
+            <span id="userLabel"></span>
+            <button id="logoutBtn" class="link">Sign out</button>
+        </div>
+    </div>
+
+    <label for="input">Text</label>
+    <textarea id="input" rows="5" placeholder="Select text on a page and right-click, or type here..."></textarea>
+
+    <button id="translateBtn">Translate</button>
+
+    <label for="output">Darija</label>
+    <div id="status" class="status" hidden></div>
+    <div id="output" class="output" dir="auto"></div>
+
+    <button id="copyBtn" class="secondary">Copy</button>
+    <span class="pixel-flower flower-1 flower-pink flower-big" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-2 flower-purple flower-small" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-3 flower-white flower-medium" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-4 flower-peach flower-small" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-5 flower-pink flower-medium" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-6 flower-white flower-small" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-7 flower-purple flower-big" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-8 flower-peach flower-medium" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-9 flower-pink flower-small" aria-hidden="true"></span>
+
+    <span class="pixel-flower flower-10 flower-purple flower-medium" aria-hidden="true"></span>
+</main>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>

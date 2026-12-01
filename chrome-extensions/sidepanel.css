@@ -1,0 +1,510 @@
+
+/* =================================
+   DARIJA TRANSLATOR - COLOR PALETTE
+================================= */
+
+:root {
+    --mauve: #C590B4;
+    --indigo: #16115E;
+    --brown: #563E3D;
+    --white: #FFFFFF;
+    --light-pink: #F3E8EF;
+
+    --bg: #FAF7F9;
+    --card: #FFFFFF;
+    --text: #30252F;
+    --muted: #897985;
+    --border: #E9DCE6;
+    --error: #B4233A;
+
+    --shadow: 0 8px 25px rgba(86, 62, 61, 0.10);
+}
+
+/* =================================
+   GLOBAL - FULL WIDTH
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 340px;
+    min-height: 100vh;
+    background: linear-gradient(
+            145deg,
+            #FAF7F9 0%,
+            #F3E8EF 100%
+    );
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* Main takes all available space */
+main {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+}
+
+/* =================================
+   FULL WIDTH PANELS
+================================= */
+
+#loginView,
+#appView {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+    animation: fadeIn 0.35s ease;
+}
+
+/* If your application has a sidebar */
+.side-panel,
+.sidebar {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* =================================
+   HEADINGS
+================================= */
+
+h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: var(--indigo);
+}
+
+h1::after {
+    content: ".";
+    color: var(--mauve);
+}
+
+/* =================================
+   TEXT
+================================= */
+
+p {
+    line-height: 1.5;
+}
+
+.hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brown);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--mauve);
+    box-shadow: 0 0 0 4px rgba(197, 144, 180, 0.18);
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: var(--indigo);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(22, 17, 94, 0.15);
+}
+
+button:hover {
+    background: var(--mauve);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(197, 144, 180, 0.25);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
+}
+
+button.secondary {
+    background: var(--light-pink);
+    color: var(--indigo);
+    border: 1px solid var(--mauve);
+    box-shadow: none;
+}
+
+button.secondary:hover {
+    background: var(--mauve);
+    color: var(--white);
+}
+
+/* =================================
+   TRANSLATION OUTPUT
+================================= */
+
+.output {
+    width: 100%;
+    min-height: 100px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--mauve);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--brown);
+    font-size: 18px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    box-shadow: var(--shadow);
+}
+
+/* =================================
+   STATUS MESSAGES
+================================= */
+
+.status {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 2px;
+}
+
+.status.error {
+    color: var(--error);
+}
+
+/* =================================
+   LOGIN SCREEN
+================================= */
+
+#loginView {
+    background: var(--white);
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+#loginView h1 {
+    font-size: 25px;
+}
+
+#loginView label {
+    margin-top: 5px;
+}
+
+/* =================================
+   TOP BAR
+================================= */
+
+.topbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+button.link {
+    padding: 4px;
+    background: none;
+    color: var(--mauve);
+    font-size: 12px;
+    text-decoration: underline;
+    box-shadow: none;
+}
+
+button.link:hover {
+    color: var(--indigo);
+    transform: none;
+}
+
+/* =================================
+   UTILITIES
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--mauve);
+    color: var(--white);
+}
+
+/* Smooth appearance */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   PIXEL FLOWER GARDEN 🌸
+================================= */
+
+.pixel-flower {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--petal, var(--mauve));
+    pointer-events: none;
+    image-rendering: pixelated;
+    z-index: 0;
+
+    box-shadow:
+            0px -12px var(--petal, var(--mauve)),
+            -6px -6px var(--petal, var(--mauve)),
+            0px -6px var(--petal, var(--mauve)),
+            6px -6px var(--petal, var(--mauve)),
+            -12px 0px var(--petal, var(--mauve)),
+            -6px 0px var(--petal, var(--mauve)),
+            0px 0px var(--center, #F5C96B),
+            6px 0px var(--petal, var(--mauve)),
+            12px 0px var(--petal, var(--mauve)),
+            -6px 6px var(--petal, var(--mauve)),
+            0px 6px var(--petal, var(--mauve)),
+            6px 6px var(--petal, var(--mauve)),
+            0px 12px var(--petal, var(--mauve)),
+            0px 18px #6D9675,
+            0px 24px #6D9675,
+            -6px 24px #6D9675;
+
+    transform-origin: center;
+    animation: flowerDance 4s ease-in-out infinite;
+}
+
+/* Flower colors */
+
+.flower-pink {
+    --petal: #C590B4;
+    --center: #F5C96B;
+}
+
+.flower-purple {
+    --petal: #A78BC5;
+    --center: #F5C96B;
+}
+
+.flower-white {
+    --petal: #FFFFFF;
+    --center: #E9B85D;
+}
+
+.flower-peach {
+    --petal: #E9A6A6;
+    --center: #F5C96B;
+}
+
+/* Flower sizes */
+
+.flower-big {
+    --flower-scale: 1.2;
+}
+
+.flower-medium {
+    --flower-scale: 0.85;
+}
+
+.flower-small {
+    --flower-scale: 0.6;
+}
+
+/* Flower positions */
+
+.flower-1 {
+    top: 35px;
+    right: 35px;
+    animation-duration: 4s;
+}
+
+.flower-2 {
+    top: 130px;
+    left: 20px;
+    animation-duration: 5s;
+    animation-delay: 0.5s;
+}
+
+.flower-3 {
+    bottom: 45px;
+    right: 30px;
+    animation-duration: 3.8s;
+    animation-delay: 1s;
+}
+
+.flower-4 {
+    bottom: 110px;
+    left: 35px;
+    animation-duration: 4.5s;
+    animation-delay: 1.3s;
+}
+
+.flower-5 {
+    top: 45%;
+    right: 12px;
+    animation-duration: 5.2s;
+    animation-delay: 0.7s;
+}
+
+.flower-6 {
+    top: 20px;
+    left: 30px;
+    animation-duration: 3.5s;
+    animation-delay: 1.5s;
+}
+
+.flower-7 {
+    bottom: 20px;
+    left: 45%;
+    animation-duration: 4.8s;
+    animation-delay: 0.3s;
+}
+
+.flower-8 {
+    top: 55%;
+    left: 15px;
+    animation-duration: 4.2s;
+    animation-delay: 2s;
+}
+
+.flower-9 {
+    top: 75px;
+    right: 45%;
+    animation-duration: 5s;
+    animation-delay: 1.8s;
+}
+
+.flower-10 {
+    bottom: 160px;
+    right: 18%;
+    animation-duration: 3.9s;
+    animation-delay: 0.9s;
+}
+
+/* Flower movement */
+
+@keyframes flowerDance {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-5deg) scale(var(--flower-scale, 1));
+    }
+
+    25% {
+        transform: translate(5px, -9px) rotate(8deg) scale(var(--flower-scale, 1));
+    }
+
+    50% {
+        transform: translate(-3px, -15px) rotate(-8deg) scale(var(--flower-scale, 1));
+    }
+
+    75% {
+        transform: translate(4px, -6px) rotate(5deg) scale(var(--flower-scale, 1));
+    }
+}
+
+/* Keep content above flowers */
+
+main > *:not(.pixel-flower) {
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+    main {
+        padding: 14px;
+    }
+
+    #loginView,
+    #appView {
+        padding: 16px;
+    }
+
+    .flower-5,
+    .flower-7,
+    .flower-9 {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pixel-flower {
+        animation: none;
+    }
+}
