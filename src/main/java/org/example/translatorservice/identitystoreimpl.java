@@ -12,8 +12,8 @@ public class identitystoreimpl implements IdentityStore {
 
 
     public CredentialValidationResult validate(UsernamePasswordCredential credential) {
-        if (credential.compareTo("demo", "password123")) {
-            return new CredentialValidationResult("demo", Set.of("user"));
+        if (credential.compareTo("admin", "pass123")) {
+            return new CredentialValidationResult("admin", Set.of("user"));
         }
         return CredentialValidationResult.INVALID_RESULT;
     }

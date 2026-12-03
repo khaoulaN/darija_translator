@@ -1,8 +1,4 @@
 
-/* =================================
-   DARIJA TRANSLATOR - COLOR PALETTE
-================================= */
-
 :root {
     --mauve: #C590B4;
     --indigo: #16115E;
@@ -19,10 +15,6 @@
 
     --shadow: 0 8px 25px rgba(86, 62, 61, 0.10);
 }
-
-/* =================================
-   GLOBAL - FULL WIDTH
-================================= */
 
 * {
     box-sizing: border-box;
@@ -47,7 +39,6 @@ body {
     font-family: "Segoe UI", system-ui, sans-serif;
 }
 
-/* Main takes all available space */
 main {
     position: relative;
     width: 100%;
@@ -61,10 +52,6 @@ main {
     overflow: hidden;
 }
 
-/* =================================
-   FULL WIDTH PANELS
-================================= */
-
 #loginView,
 #appView {
     width: 100%;
@@ -75,7 +62,6 @@ main {
     animation: fadeIn 0.35s ease;
 }
 
-/* If your application has a sidebar */
 .side-panel,
 .sidebar {
     width: 100%;
@@ -84,10 +70,6 @@ main {
     margin: 0;
     box-sizing: border-box;
 }
-
-/* =================================
-   HEADINGS
-================================= */
 
 h1 {
     margin: 0 0 5px;
@@ -101,10 +83,6 @@ h1::after {
     content: ".";
     color: var(--mauve);
 }
-
-/* =================================
-   TEXT
-================================= */
 
 p {
     line-height: 1.5;
@@ -124,9 +102,6 @@ label {
     letter-spacing: 0.08em;
 }
 
-/* =================================
-   INPUTS
-================================= */
 
 input[type="text"],
 input[type="password"],
@@ -154,9 +129,6 @@ textarea:focus {
     box-shadow: 0 0 0 4px rgba(197, 144, 180, 0.18);
 }
 
-/* =================================
-   BUTTONS
-================================= */
 
 button {
     padding: 13px 18px;
@@ -199,10 +171,6 @@ button.secondary:hover {
     color: var(--white);
 }
 
-/* =================================
-   TRANSLATION OUTPUT
-================================= */
-
 .output {
     width: 100%;
     min-height: 100px;
@@ -218,10 +186,6 @@ button.secondary:hover {
     box-shadow: var(--shadow);
 }
 
-/* =================================
-   STATUS MESSAGES
-================================= */
-
 .status {
     font-size: 13px;
     color: var(--muted);
@@ -231,10 +195,6 @@ button.secondary:hover {
 .status.error {
     color: var(--error);
 }
-
-/* =================================
-   LOGIN SCREEN
-================================= */
 
 #loginView {
     background: var(--white);
@@ -250,10 +210,6 @@ button.secondary:hover {
 #loginView label {
     margin-top: 5px;
 }
-
-/* =================================
-   TOP BAR
-================================= */
 
 .topbar {
     width: 100%;
@@ -287,10 +243,6 @@ button.link:hover {
     transform: none;
 }
 
-/* =================================
-   UTILITIES
-================================= */
-
 [hidden] {
     display: none !important;
 }
@@ -299,8 +251,6 @@ button.link:hover {
     background: var(--mauve);
     color: var(--white);
 }
-
-/* Smooth appearance */
 
 @keyframes fadeIn {
     from {
@@ -312,10 +262,6 @@ button.link:hover {
         transform: translateY(0);
     }
 }
-
-/* =================================
-   PIXEL FLOWER GARDEN 🌸
-================================= */
 
 .pixel-flower {
     position: absolute;
@@ -348,7 +294,6 @@ button.link:hover {
     animation: flowerDance 4s ease-in-out infinite;
 }
 
-/* Flower colors */
 
 .flower-pink {
     --petal: #C590B4;
@@ -370,7 +315,6 @@ button.link:hover {
     --center: #F5C96B;
 }
 
-/* Flower sizes */
 
 .flower-big {
     --flower-scale: 1.2;
@@ -383,8 +327,6 @@ button.link:hover {
 .flower-small {
     --flower-scale: 0.6;
 }
-
-/* Flower positions */
 
 .flower-1 {
     top: 35px;
@@ -455,8 +397,6 @@ button.link:hover {
     animation-delay: 0.9s;
 }
 
-/* Flower movement */
-
 @keyframes flowerDance {
     0%, 100% {
         transform: translate(0, 0) rotate(-5deg) scale(var(--flower-scale, 1));
@@ -481,10 +421,6 @@ main > *:not(.pixel-flower) {
     position: relative;
     z-index: 1;
 }
-
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
 
 @media (max-width: 600px) {
     main {

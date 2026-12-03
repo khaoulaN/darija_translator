@@ -1,9 +1,7 @@
-// ---- Settings (match your WildFly deployment) ----
 const BASE_URL =
     "http://localhost:8080/translatorservice-1.0-SNAPSHOT/api/translator";
 const TRANSLATE_URL = BASE_URL + "/translate";
 const ME_URL = BASE_URL + "/me";
-// --------------------------------------------------
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,7 +20,6 @@ const statusEl = $("status");
 const translateBtn = $("translateBtn");
 const copyBtn = $("copyBtn");
 
-// Credentials live only in session storage: cleared when the browser closes.
 let credentials = null;
 
 function authHeader() {
@@ -146,7 +143,6 @@ async function translate(text) {
     }
 }
 
-// Text sent from the context menu (background.js)
 function consumePending() {
     if (!credentials) return; // keep the text until the user signs in
     chrome.storage.local.get(["pendingText"], ({ pendingText }) => {
@@ -182,7 +178,6 @@ copyBtn.addEventListener("click", async () => {
     setTimeout(() => setStatus(""), 1200);
 });
 
-// Start: restore the session if the user already signed in
 chrome.storage.session.get("credentials", (stored) => {
     if (stored.credentials) {
         credentials = stored.credentials;
