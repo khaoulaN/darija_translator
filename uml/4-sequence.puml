@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+
+actor "Utilisateur" as U
+participant "Client\n(Extension / Mobile / PHP / Python)" as C
+participant "WildFly\n(Jakarta Security)" as S
+participant "translatorresource" as R
+participant "geminiservice" as G
+participant "API Gemini" as A
+
+U -> C : Saisit le texte et les identifiants
+C -> S : POST /api/translator/translate\n(Basic Auth + JSON)
+S -> S : identitystoreimpl.validate(user, password)
+
+alt Identifiants invalides
+  S --> C : 401 Unauthorized
+else Identifiants valides
+  S -> R : translate(translationrequest)
+  R -> G : translate(text)
+  loop Pour chaque modele, jusqu'a MAX_ATTEMPTS
+    G -> A : POST generateContent
+    A --> G : 200 OK ou 503 / 429
+  end
+  alt Succes
+    G --> R : Texte en Darija
+    R --> C : 200 {"translation": "..."}
+  else Tous les modeles ont echoue
+    R --> C : 503 {"error": "..."}
+  end
+  C --> U : Affiche la traduction
+end
+@enduml
