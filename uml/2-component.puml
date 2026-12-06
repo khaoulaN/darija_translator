@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+left to right direction
+
+package "Clients" {
+  [Extension Chrome] as EXT
+  [App React Native] as MOB
+  [Client PHP] as PHP
+  [Client Python] as PY
+}
+
+node "WildFly (Jakarta EE)" {
+  [AuthConfig +\nidentitystoreimpl] as SEC
+  [restapiapplication\n/api] as API
+  [translatorresource] as RES
+  [geminiservice] as GS
+}
+
+cloud "API Gemini" as GEM
+
+EXT --> SEC : HTTP JSON\n+ Basic Auth
+MOB --> SEC
+PHP --> SEC
+PY --> SEC
+SEC --> API
+API --> RES
+RES --> GS
+GS --> GEM : HTTPS
+@enduml
